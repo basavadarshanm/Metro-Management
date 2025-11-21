@@ -1,0 +1,16 @@
+<% layout('layout') -%>
+
+<h2>New Loco Pilot</h2>
+
+<form action="/loco_pilots" method="post" class="form">
+  <label>Name
+    <input name="Name" required>
+  </label>
+  <label>Role
+    <input name="Role">
+  </label>
+  <label>Age
+    <input name="Age" type="number" min="18">
+  </label>
+  <p><button class="btn">Create Pilot</button></p>
+</form>

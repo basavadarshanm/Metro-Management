@@ -1,0 +1,21 @@
+<% layout('layout') -%>
+
+<h2>Edit Train</h2>
+
+<form action="/trains/<%= train.Train_ID %>" method="post" class="form">
+  <label>Name
+    <input name="Train_Name" required value="<%= train.Train_Name %>">
+  </label>
+  <label>Capacity
+    <input name="Capacity" type="number" min="0" value="<%= train.Capacity %>">
+  </label>
+  <label>Route
+    <select name="Route_ID">
+      <option value="">-- none --</option>
+      <% routes.forEach(r => { %>
+        <option value="<%= r.Route_ID %>" <%= r.Route_ID===train.Route_ID? 'selected':'' %>><%= r.Route_Name %></option>
+      <% }) %>
+    </select>
+  </label>
+  <p><button class="btn">Save</button></p>
+</form>

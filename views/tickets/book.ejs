@@ -1,0 +1,129 @@
+<% layout('layout') -%>
+
+<section class="hero small">
+  <h2>🎫 Book Your Ticket</h2>
+  <% if (isLoggedIn) { %>
+    <p>Select your journey details below. Your account information will be used automatically.</p>
+  <% } else { %>
+    <p>Enter your details below to book a metro ticket. Our system will automatically calculate the fare based on your journey.</p>
+  <% } %>
+</section>
+
+<% if (result) { %>
+  <div class="success">
+    <div>
+      <h3>✓ Booking Confirmed!</h3>
+      <p style="margin: 12px 0;"><strong>Ticket ID:</strong> <span style="font-family: monospace; font-size: 16px;">#<%= result.ticketId %></span></p>
+      <p style="margin: 12px 0;"><strong>Total Fare:</strong> <span style="font-size: 20px; color: #10b981;">₹<%= result.fare %></span></p>
+      <p class="muted" style="margin-top: 16px;">Your ticket has been successfully booked. You can view all your tickets in the history section.</p>
+      <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+        <a class="btn" href="/tickets/history">📋 View My Tickets</a>
+        <a class="btn ghost" href="/tickets/book">🔄 Book Another Ticket</a>
+      </div>
+    </div>
+  </div>
+<% } %>
+
+<% if (error) { %>
+  <div class="error">
+    <h3>⚠ Error</h3>
+    <p><%= error %></p>
+  </div>
+<% } %>
+
+<form action="/tickets/book" method="post" class="form card">
+  <h3 style="margin-top: 0; margin-bottom: 24px; color: var(--primary-light);">
+    <% if (isLoggedIn) { %>
+      Journey Details
+    <% } else { %>
+      Passenger Information
+    <% } %>
+  </h3>
+  
+  <% if (!isLoggedIn) { %>
+    <label>
+      📱 Mobile Number *
+      <input 
+        type="tel" 
+        name="mobile" 
+        required 
+        placeholder="10-digit mobile number (e.g., 9876543210)"
+        pattern="[0-9]{10}"
+        maxlength="10"
+      >
+    </label>
+    
+    <label>
+      👤 Full Name *
+      <input 
+        type="text" 
+        name="name" 
+        required 
+        placeholder="Enter your full name"
+        minlength="2"
+      >
+    </label>
+    
+    <p style="color: var(--text-muted); font-size: 14px; margin-top: -8px; margin-bottom: 24px;">
+      💡 <a href="/auth/register" class="link">Register</a> to skip entering these details every time.
+    </p>
+
+    <h3 style="margin-top: 32px; margin-bottom: 24px; color: var(--primary-light);">Journey Details</h3>
+  <% } %>
+  
+  <label>
+    🚆 Select Train *
+    <select name="train_id" required>
+      <option value="">-- Choose a train --</option>
+      <% trains.forEach(t => { %>
+        <option value="<%= t.Train_ID %>"><%= t.Train_Name %> (Train ID: <%= t.Train_ID %>)</option>
+      <% }) %>
+    </select>
+  </label>
+  
+  <label>
+    📍 Starting Station *
+    <select name="start_station" required>
+      <option value="">-- Select start station --</option>
+      <% stations.forEach(s => { %>
+        <option value="<%= s.Station_ID %>"><%= s.Name %> Station</option>
+      <% }) %>
+    </select>
+  </label>
+  
+  <label>
+    🎯 Destination Station *
+    <select name="end_station" required>
+      <option value="">-- Select destination --</option>
+      <% stations.forEach(s => { %>
+        <option value="<%= s.Station_ID %>"><%= s.Name %> Station</option>
+      <% }) %>
+    </select>
+  </label>
+  
+  <label>
+    📅 Journey Date & Time (Optional)
+    <input 
+      type="datetime-local" 
+      name="date_time"
+      style="max-width: 400px;"
+    >
+  </label>
+  
+  <p style="margin-top: 32px;">
+    <button type="submit" class="btn">🎫 Confirm Booking</button>
+    <a href="/" class="btn ghost" style="margin-left: 12px;">Cancel</a>
+  </p>
+</form>
+
+<div class="card" style="margin-top: 32px; background: rgba(6, 182, 212, 0.05);">
+  <h3 style="margin-top: 0;">💡 Fare Information</h3>
+  <ul style="color: var(--text-secondary); line-height: 1.8; padding-left: 20px;">
+    <li>Fare is calculated based on the number of stations in your journey</li>
+    <li><strong>1-3 stations:</strong> ₹10 per station</li>
+    <li><strong>4+ stations:</strong> ₹8 per station</li>
+    <% if (!isLoggedIn) { %>
+      <li>New passengers are automatically registered with their mobile number</li>
+    <% } %>
+  </ul>
+</div>

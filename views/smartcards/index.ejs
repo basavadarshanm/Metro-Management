@@ -1,0 +1,27 @@
+<% layout('layout') -%>
+
+<h2>Smartcards</h2>
+<p><a class="btn" href="/smartcards/new">New Smartcard</a></p>
+
+<table class="table">
+  <thead>
+    <tr><th>ID</th><th>Passenger ID</th><th>Issue</th><th>Expiry</th><th>Balance</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    <% cards.forEach(c => { %>
+      <tr>
+        <td><%= c.Card_ID %></td>
+        <td><%= c.Passenger_ID %></td>
+        <td><%= c.Issue_Date %></td>
+        <td><%= c.Expiry_Date %></td>
+        <td><%= c.Balance %></td>
+        <td>
+          <a href="/smartcards/<%= c.Card_ID %>/edit">Edit</a>
+          <form action="/smartcards/<%= c.Card_ID %>/delete" method="post" class="inline">
+            <button type="submit" class="link">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

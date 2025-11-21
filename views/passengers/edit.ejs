@@ -1,0 +1,16 @@
+<% layout('layout') -%>
+
+<h2>Edit Passenger</h2>
+
+<form action="/passengers/<%= passenger.Passenger_ID %>" method="post" class="form">
+  <label>First name
+    <input name="First_Name" required value="<%= passenger.First_Name %>">
+  </label>
+  <label>Last name
+    <input name="Last_Name" value="<%= passenger.Last_Name %>">
+  </label>
+  <label>Age
+    <input name="Age" type="number" min="0" value="<%= passenger.Age %>">
+  </label>
+  <p><button class="btn">Save</button></p>
+</form>

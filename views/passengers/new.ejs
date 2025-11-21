@@ -1,0 +1,16 @@
+<% layout('layout') -%>
+
+<h2>New Passenger</h2>
+
+<form action="/passengers" method="post" class="form">
+  <label>First name
+    <input name="First_Name" required>
+  </label>
+  <label>Last name
+    <input name="Last_Name">
+  </label>
+  <label>Age
+    <input name="Age" type="number" min="0">
+  </label>
+  <p><button class="btn">Create Passenger</button></p>
+</form>

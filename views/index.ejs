@@ -1,0 +1,66 @@
+<% layout('layout') -%>
+
+<section class="hero animated-bg">
+  <div class="hero-inner">
+    <h2>Welcome, <%= user.name %>! 👋</h2>
+    <p class="lead">Experience seamless metro travel with our modern ticketing system. Book tickets instantly, manage smartcards, and track your journey history - all in one place.</p>
+    <p class="cta">
+      <a class="btn" href="/tickets/book">📱 Book Tickets</a> 
+      <a class="btn ghost" href="/recharge">💳 Recharge Card</a> 
+      <a class="btn ghost" href="/tickets/history">📋 View History</a>
+    </p>
+  </div>
+</section>
+
+<section class="container">
+  <div class="grid">
+    <div class="card">
+      <h3>⚡ Quick Booking</h3>
+      <p>Book your metro ticket in seconds. Select your stations, and you're good to go. Fare is calculated automatically based on distance.</p>
+      <p><a class="btn" href="/tickets/book">Book Now →</a></p>
+    </div>
+    <div class="card">
+      <h3>🚇 View Trains</h3>
+      <p>Explore all available trains, view detailed routes, check timings, and see which stations each train serves on its journey.</p>
+      <p><a class="btn ghost" href="/trains">View Trains →</a></p>
+    </div>
+    <div class="card">
+      <h3>📜 Travel History</h3>
+      <p>Track all your past bookings and journeys. View detailed ticket information including dates, stations, and fares.</p>
+      <p><a class="btn ghost" href="/tickets/history">View History →</a></p>
+    </div>
+    <div class="card">
+      <h3>💰 Easy Recharge</h3>
+      <p>Top up your smartcard balance instantly using your card number or mobile number. Multiple payment options for your convenience.</p>
+      <p><a class="btn ghost" href="/recharge">Recharge →</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="container" style="margin-top: 60px;">
+  <div class="card" style="text-align: center; padding: 40px;">
+    <h3 style="font-size: 28px; margin-bottom: 16px;">Why Choose Our Metro System?</h3>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; margin-top: 32px; text-align: left;">
+      <div>
+        <div style="font-size: 32px; margin-bottom: 8px;">🚄</div>
+        <h4 style="color: var(--primary-light); margin-bottom: 8px;">Fast Transit</h4>
+        <p style="color: var(--text-secondary); font-size: 14px;">Get to your destination quickly with our efficient metro network</p>
+      </div>
+      <div>
+        <div style="font-size: 32px; margin-bottom: 8px;">💸</div>
+        <h4 style="color: var(--primary-light); margin-bottom: 8px;">Affordable Fares</h4>
+        <p style="color: var(--text-secondary); font-size: 14px;">Distance-based pricing starting from just ₹10 per station</p>
+      </div>
+      <div>
+        <div style="font-size: 32px; margin-bottom: 8px;">🔒</div>
+        <h4 style="color: var(--primary-light); margin-bottom: 8px;">Secure Payments</h4>
+        <p style="color: var(--text-secondary); font-size: 14px;">Your transactions are safe and protected with us</p>
+      </div>
+      <div>
+        <div style="font-size: 32px; margin-bottom: 8px;">📱</div>
+        <h4 style="color: var(--primary-light); margin-bottom: 8px;">Easy to Use</h4>
+        <p style="color: var(--text-secondary); font-size: 14px;">Simple interface designed for hassle-free booking</p>
+      </div>
+    </div>
+  </div>
+</section>

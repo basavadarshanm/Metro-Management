@@ -1,0 +1,19 @@
+<% layout('layout') -%>
+
+<section class="hero small">
+  <h2>⚠️ Error</h2>
+  <p>An unexpected error occurred while processing your request.</p>
+</section>
+
+<div class="error">
+  <h3>Error Details</h3>
+  <p><%= message %></p>
+  <% if (error && error.stack) { %>
+    <pre style="margin-top: 16px; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 8px; overflow-x: auto; font-size: 12px;"><%= error.stack %></pre>
+  <% } %>
+</div>
+
+<div style="margin-top: 24px; text-align: center;">
+  <a href="/" class="btn">🏠 Go to Homepage</a>
+  <button onclick="window.history.back()" class="btn ghost" style="margin-left: 12px;">← Go Back</button>
+</div>

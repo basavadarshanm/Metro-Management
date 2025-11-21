@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Metro Management System</title>
+    <meta name="description" content="Fast, reliable and easy ticketing for the metro. Book tickets, recharge smartcards and view travel history.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1 class="brand">
+          <span class="logo-icon">M</span>
+          <span>Metro Management</span>
+        </h1>
+        <nav>
+          <% if (user) { %>
+            <a href="/">Home</a>
+            <a href="/tickets/book">Book Ticket</a>
+            <a href="/trains">View Trains</a>
+            <a href="/tickets/history">My Tickets</a>
+            <a href="/recharge">Recharge</a>
+            <span style="color: var(--text-muted); margin: 0 8px;">|</span>
+            <span style="color: var(--primary-light); font-weight: 600;">👤 <%= user.name %></span>
+            <a href="/auth/logout" style="color: var(--error);">Logout</a>
+          <% } else { %>
+            <a href="/auth/login">Login</a>
+            <a href="/auth/register" style="background: rgba(6, 182, 212, 0.2); padding: 8px 16px; border-radius: 6px;">Register</a>
+          <% } %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <%- body %>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>&copy; 2025 Metro Management System - DBMS Project</p>
+        <p style="margin-top: 8px; font-size: 14px;">Built with Node.js, Express & MySQL</p>
+      </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+  </body>
+</html>

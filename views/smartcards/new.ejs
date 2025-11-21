@@ -1,0 +1,23 @@
+<% layout('layout') -%>
+
+<h2>New Smartcard</h2>
+
+<form action="/smartcards" method="post" class="form">
+  <label>Passenger
+    <select name="Passenger_ID" required>
+      <% passengers.forEach(p => { %>
+        <option value="<%= p.Passenger_ID %>"><%= p.First_Name %> <%= p.Last_Name %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Issue Date
+    <input name="Issue_Date" type="date" required>
+  </label>
+  <label>Expiry Date
+    <input name="Expiry_Date" type="date" required>
+  </label>
+  <label>Balance
+    <input name="Balance" type="number" step="0.01" min="0" value="0">
+  </label>
+  <p><button class="btn">Create Smartcard</button></p>
+</form>

@@ -1,0 +1,27 @@
+<% layout('layout') -%>
+
+<h2>Tickets</h2>
+<p><a class="btn" href="/tickets/new">New Ticket</a></p>
+
+<table class="table">
+  <thead>
+    <tr><th>ID</th><th>Date/Time</th><th>Fare</th><th>Passenger</th><th>Train</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    <% tickets.forEach(t => { %>
+      <tr>
+        <td><%= t.Ticket_ID %></td>
+        <td><%= t.Date_Time %></td>
+        <td><%= t.Fare %></td>
+        <td><%= t.Passenger_First %> <%= t.Passenger_Last %></td>
+        <td><%= t.Train_Name %></td>
+        <td>
+          <a href="/tickets/<%= t.Ticket_ID %>/edit">Edit</a>
+          <form action="/tickets/<%= t.Ticket_ID %>/delete" method="post" class="inline">
+            <button type="submit" class="link">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

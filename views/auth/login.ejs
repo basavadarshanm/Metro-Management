@@ -1,0 +1,62 @@
+<% layout('layout') -%>
+
+<section class="hero small">
+  <h2>🔐 Login to Your Account</h2>
+  <p>Enter your credentials to access your metro account and view your bookings.</p>
+</section>
+
+<% if (error) { %>
+  <div class="error">
+    <h3>⚠ Login Failed</h3>
+    <p><%= error %></p>
+  </div>
+<% } %>
+
+<div style="max-width: 500px; margin: 0 auto;">
+  <form action="/auth/login" method="post" class="form card">
+    <h3 style="margin-top: 0; margin-bottom: 24px; color: var(--primary-light); text-align: center;">Sign In</h3>
+    
+    <label>
+      📱 Mobile Number *
+      <input 
+        type="tel" 
+        name="mobile" 
+        required 
+        placeholder="10-digit mobile number"
+        pattern="[0-9]{10}"
+        maxlength="10"
+        autofocus
+      >
+    </label>
+    
+    <label>
+      🔒 Password *
+      <input 
+        type="password" 
+        name="password" 
+        required 
+        placeholder="Enter your password"
+        minlength="6"
+      >
+    </label>
+    
+    <p style="margin-top: 32px; text-align: center;">
+      <button type="submit" class="btn" style="width: 100%;">🚀 Login</button>
+    </p>
+    
+    <div style="text-align: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-color);">
+      <p style="color: var(--text-secondary); margin-bottom: 12px;">Don't have an account?</p>
+      <a href="/auth/register" class="btn ghost">📝 Create New Account</a>
+    </div>
+  </form>
+</div>
+
+<div class="card" style="max-width: 500px; margin: 32px auto; background: rgba(6, 182, 212, 0.05);">
+  <h3 style="margin-top: 0;">💡 Why Login?</h3>
+  <ul style="color: var(--text-secondary); line-height: 1.8; padding-left: 20px;">
+    <li>Quick booking without entering mobile number every time</li>
+    <li>Instant access to your booking history</li>
+    <li>Manage your smartcard balance</li>
+    <li>Secure and personalized experience</li>
+  </ul>
+</div>

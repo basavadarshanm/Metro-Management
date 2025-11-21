@@ -1,0 +1,75 @@
+<% layout('layout') -%>
+
+<section class="hero small">
+  <h2>📜 My Booking History</h2>
+  <% if (isLoggedIn) { %>
+    <p>Welcome back! Here are all your metro bookings and journey details.</p>
+  <% } else { %>
+    <p>Enter your mobile number to view all your past metro bookings and journey details.</p>
+  <% } %>
+</section>
+
+<% if (!isLoggedIn) { %>
+  <form action="/tickets/history" method="post" class="form card">
+    <label>
+      📱 Mobile Number *
+      <input 
+        type="tel" 
+        name="mobile" 
+        required 
+        placeholder="Enter your 10-digit mobile number"
+        pattern="[0-9]{10}"
+        maxlength="10"
+        value="<%= mobile || '' %>"
+      >
+    </label>
+    <p>
+      <button type="submit" class="btn">🔍 Search Bookings</button>
+    </p>
+    <p style="color: var(--text-muted); font-size: 14px; margin-top: 16px;">
+      💡 <a href="/auth/login" class="link">Login</a> to view your history automatically without entering mobile number every time.
+    </p>
+  </form>
+<% } %>
+
+<% if (tickets) { %>
+  <div class="card">
+    <h3 style="margin-top: 0; color: var(--primary-light);">📋 Booking Results for <%= mobile %></h3>
+    <% if (tickets.length === 0) { %>
+      <div style="text-align: center; padding: 40px 20px; color: var(--text-muted);">
+        <div style="font-size: 48px; margin-bottom: 16px;">🔍</div>
+        <p style="font-size: 18px; margin-bottom: 8px;">No tickets found</p>
+        <p>No bookings were found for this mobile number. <a href="/tickets/book" class="link">Book your first ticket</a>.</p>
+      </div>
+    <% } else { %>
+      <p style="color: var(--text-secondary); margin-bottom: 20px;">Found <strong><%= tickets.length %></strong> ticket<%= tickets.length > 1 ? 's' : '' %></p>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Ticket ID</th>
+            <th>Journey Date</th>
+            <th>Train</th>
+            <th>From Station</th>
+            <th>To Station</th>
+            <th>Fare</th>
+          </tr>
+        </thead>
+        <tbody>
+        <% tickets.forEach(t => { %>
+          <tr>
+            <td style="font-family: monospace; font-weight: 600;">#<%= t.Ticket_ID %></td>
+            <td><%= new Date(t.Date_Time).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) %></td>
+            <td><%= t.Train_Name || 'Train #' + t.Train_ID %></td>
+            <td><%= t.Source_Station_Name || 'Station #' + t.Source_Station_ID %></td>
+            <td><%= t.Destination_Station_Name || 'Station #' + t.Destination_Station_ID %></td>
+            <td style="color: var(--success); font-weight: 600;">₹<%= t.Fare %></td>
+          </tr>
+        <% }) %>
+        </tbody>
+      </table>
+      <div style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-color);">
+        <p style="color: var(--text-muted); font-size: 14px;">💡 Total amount spent: <strong style="color: var(--primary-light);">₹<%= tickets.reduce((sum, t) => sum + parseFloat(t.Fare || 0), 0).toFixed(2) %></strong></p>
+      </div>
+    <% } %>
+  </div>
+<% } %>

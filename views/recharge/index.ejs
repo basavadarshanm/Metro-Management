@@ -1,0 +1,87 @@
+<% layout('layout') -%>
+
+<section class="hero small">
+  <h2>💳 Recharge Smartcard</h2>
+  <p>Top up your smartcard balance instantly. Enter either your mobile number or card number along with the recharge amount.</p>
+</section>
+
+<% if (message) { %>
+  <div class="success">
+    <div>
+      <h3>✓ Recharge Successful</h3>
+      <p><%= message %></p>
+    </div>
+  </div>
+<% } %>
+
+<% if (error) { %>
+  <div class="error">
+    <h3>⚠ Recharge Failed</h3>
+    <p><%= error %></p>
+  </div>
+<% } %>
+
+<form action="/recharge" method="post" class="form card">
+  <h3 style="margin-top: 0; margin-bottom: 24px; color: var(--primary-light);">Account Identification</h3>
+  
+  <label>
+    📱 Mobile Number
+    <input 
+      type="tel" 
+      name="mobile" 
+      placeholder="10-digit mobile number"
+      pattern="[0-9]{10}"
+      maxlength="10"
+    >
+  </label>
+  
+  <div style="text-align: center; margin: 20px 0; color: var(--text-muted); font-weight: 600;">— OR —</div>
+  
+  <label>
+    💳 Smartcard Number
+    <input 
+      type="text" 
+      name="card_id" 
+      placeholder="Enter your card ID"
+    >
+  </label>
+  
+  <p style="color: var(--text-muted); font-size: 14px; margin-top: -8px; margin-bottom: 24px;">💡 Provide either mobile number or card number</p>
+  
+  <h3 style="margin-top: 32px; margin-bottom: 24px; color: var(--primary-light);">Recharge Amount</h3>
+  
+  <label>
+    💰 Amount (₹) *
+    <input 
+      type="number" 
+      name="amount" 
+      step="10" 
+      min="10" 
+      max="10000"
+      required
+      placeholder="Enter amount to recharge"
+    >
+  </label>
+  
+  <div style="display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap;">
+    <button type="button" class="btn ghost" onclick="document.querySelector('input[name=amount]').value=100" style="padding: 8px 16px;">+ ₹100</button>
+    <button type="button" class="btn ghost" onclick="document.querySelector('input[name=amount]').value=250" style="padding: 8px 16px;">+ ₹250</button>
+    <button type="button" class="btn ghost" onclick="document.querySelector('input[name=amount]').value=500" style="padding: 8px 16px;">+ ₹500</button>
+    <button type="button" class="btn ghost" onclick="document.querySelector('input[name=amount]').value=1000" style="padding: 8px 16px;">+ ₹1000</button>
+  </div>
+  
+  <p style="margin-top: 32px;">
+    <button type="submit" class="btn">💳 Proceed to Recharge</button>
+    <a href="/" class="btn ghost" style="margin-left: 12px;">Cancel</a>
+  </p>
+</form>
+
+<div class="card" style="margin-top: 32px; background: rgba(139, 92, 246, 0.05);">
+  <h3 style="margin-top: 0;">ℹ️ Recharge Information</h3>
+  <ul style="color: var(--text-secondary); line-height: 1.8; padding-left: 20px;">
+    <li>Minimum recharge amount: ₹10</li>
+    <li>Maximum recharge amount: ₹10,000 per transaction</li>
+    <li>Balance is credited instantly after successful payment</li>
+    <li>Use your smartcard for quick metro entry and exit</li>
+  </ul>
+</div>

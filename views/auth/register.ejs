@@ -1,0 +1,128 @@
+<% layout('layout') -%>
+
+<section class="hero small">
+  <h2>📝 Create Your Account</h2>
+  <p>Register to get quick access to metro bookings, history, and manage your smartcard.</p>
+</section>
+
+<% if (error) { %>
+  <div class="error">
+    <h3>⚠ Registration Failed</h3>
+    <p><%= error %></p>
+  </div>
+<% } %>
+
+<% if (success) { %>
+  <div class="success">
+    <div>
+      <h3>✓ Registration Successful!</h3>
+      <p><%= success %></p>
+    </div>
+  </div>
+<% } %>
+
+<div style="max-width: 600px; margin: 0 auto;">
+  <form action="/auth/register" method="post" class="form card">
+    <h3 style="margin-top: 0; margin-bottom: 24px; color: var(--primary-light); text-align: center;">Create New Account</h3>
+    
+    <h4 style="color: var(--primary-light); margin-bottom: 16px;">Personal Information</h4>
+    
+    <label>
+      👤 First Name *
+      <input 
+        type="text" 
+        name="first_name" 
+        required 
+        placeholder="Enter your first name"
+        minlength="2"
+        autofocus
+      >
+    </label>
+    
+    <label>
+      👤 Last Name
+      <input 
+        type="text" 
+        name="last_name" 
+        placeholder="Enter your last name (optional)"
+      >
+    </label>
+    
+    <label>
+      🎂 Age
+      <input 
+        type="number" 
+        name="age" 
+        min="1" 
+        max="120"
+        placeholder="Your age (optional)"
+      >
+    </label>
+    
+    <h4 style="color: var(--primary-light); margin-top: 32px; margin-bottom: 16px;">Account Credentials</h4>
+    
+    <label>
+      📱 Mobile Number *
+      <input 
+        type="tel" 
+        name="mobile" 
+        required 
+        placeholder="10-digit mobile number"
+        pattern="[0-9]{10}"
+        maxlength="10"
+      >
+    </label>
+    
+    <label>
+      🔒 Password *
+      <input 
+        type="password" 
+        name="password" 
+        required 
+        placeholder="Create a strong password (min 6 characters)"
+        minlength="6"
+      >
+    </label>
+    
+    <label>
+      🔒 Confirm Password *
+      <input 
+        type="password" 
+        name="confirm_password" 
+        required 
+        placeholder="Re-enter your password"
+        minlength="6"
+      >
+    </label>
+    
+    <p style="margin-top: 32px; text-align: center;">
+      <button type="submit" class="btn" style="width: 100%;">🎉 Create Account</button>
+    </p>
+    
+    <div style="text-align: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border-color);">
+      <p style="color: var(--text-secondary); margin-bottom: 12px;">Already have an account?</p>
+      <a href="/auth/login" class="btn ghost">🔐 Login Here</a>
+    </div>
+  </form>
+</div>
+
+<div class="card" style="max-width: 600px; margin: 32px auto; background: rgba(139, 92, 246, 0.05);">
+  <h3 style="margin-top: 0;">🎁 Account Benefits</h3>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+    <div>
+      <div style="font-size: 32px; margin-bottom: 8px;">⚡</div>
+      <h4 style="color: var(--primary-light); margin-bottom: 8px;">Quick Booking</h4>
+      <p style="color: var(--text-secondary); font-size: 14px;">Book tickets without entering mobile each time</p>
+    </div>
+    <div>
+      <div style="font-size: 32px; margin-bottom: 8px;">📋</div>
+      <h4 style="color: var(--primary-light); margin-bottom: 8px;">Easy History</h4>
+      <p style="color: var(--text-secondary); font-size: 14px;">View all your bookings instantly</p>
+    </div>
+    <div>
+      <div style="font-size: 32px; margin-bottom: 8px;">🔒</div>
+      <h4 style="color: var(--primary-light); margin-bottom: 8px;">Secure</h4>
+      <p style="color: var(--text-secondary); font-size: 14px;">Your data is encrypted and protected</p>
+    </div>
+  </div>
+</div>

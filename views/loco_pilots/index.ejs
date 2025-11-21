@@ -1,0 +1,26 @@
+<% layout('layout') -%>
+
+<h2>Loco Pilots</h2>
+<p><a class="btn" href="/loco_pilots/new">New Pilot</a></p>
+
+<table class="table">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Role</th><th>Age</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    <% pilots.forEach(p => { %>
+      <tr>
+        <td><%= p.Loco_Pilot_ID %></td>
+        <td><%= p.Name %></td>
+        <td><%= p.Role %></td>
+        <td><%= p.Age %></td>
+        <td>
+          <a href="/loco_pilots/<%= p.Loco_Pilot_ID %>/edit">Edit</a>
+          <form action="/loco_pilots/<%= p.Loco_Pilot_ID %>/delete" method="post" class="inline">
+            <button type="submit" class="link">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

@@ -1,0 +1,23 @@
+<% layout('layout') -%>
+
+<h2>Edit Smartcard</h2>
+
+<form action="/smartcards/<%= card.Card_ID %>" method="post" class="form">
+  <label>Passenger
+    <select name="Passenger_ID" required>
+      <% passengers.forEach(p => { %>
+        <option value="<%= p.Passenger_ID %>" <%= p.Passenger_ID===card.Passenger_ID? 'selected':'' %>><%= p.First_Name %> <%= p.Last_Name %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Issue Date
+    <input name="Issue_Date" type="date" required value="<%= card.Issue_Date.toISOString().slice(0,10) %>">
+  </label>
+  <label>Expiry Date
+    <input name="Expiry_Date" type="date" required value="<%= card.Expiry_Date.toISOString().slice(0,10) %>">
+  </label>
+  <label>Balance
+    <input name="Balance" type="number" step="0.01" min="0" value="<%= card.Balance %>">
+  </label>
+  <p><button class="btn">Save</button></p>
+</form>

@@ -1,0 +1,26 @@
+<% layout('layout') -%>
+
+<h2>New Route</h2>
+
+<form action="/routes" method="post" class="form">
+  <label>Name
+    <input name="Route_Name" required>
+  </label>
+  <label>Start Station
+    <select name="Start_Station_ID">
+      <option value="">-- none --</option>
+      <% stations.forEach(s => { %>
+        <option value="<%= s.Station_ID %>"><%= s.Name %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>End Station
+    <select name="End_Station_ID">
+      <option value="">-- none --</option>
+      <% stations.forEach(s => { %>
+        <option value="<%= s.Station_ID %>"><%= s.Name %></option>
+      <% }) %>
+    </select>
+  </label>
+  <p><button class="btn">Create Route</button></p>
+</form>

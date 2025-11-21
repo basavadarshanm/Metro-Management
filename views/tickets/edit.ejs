@@ -1,0 +1,41 @@
+<% layout('layout') -%>
+
+<h2>Edit Ticket</h2>
+
+<form action="/tickets/<%= ticket.Ticket_ID %>" method="post" class="form">
+  <label>Date/Time
+    <input name="Date_Time" type="datetime-local" required value="<%= new Date(ticket.Date_Time).toISOString().slice(0,16) %>">
+  </label>
+  <label>Fare
+    <input name="Fare" type="number" step="0.01" min="0" required value="<%= ticket.Fare %>">
+  </label>
+  <label>Passenger
+    <select name="Passenger_ID" required>
+      <% passengers.forEach(p => { %>
+        <option value="<%= p.Passenger_ID %>" <%= p.Passenger_ID===ticket.Passenger_ID? 'selected':'' %>><%= p.First_Name %> <%= p.Last_Name %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Train
+    <select name="Train_ID" required>
+      <% trains.forEach(t => { %>
+        <option value="<%= t.Train_ID %>" <%= t.Train_ID===ticket.Train_ID? 'selected':'' %>><%= t.Train_Name %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Source Station
+    <select name="Source_Station_ID" required>
+      <% stations.forEach(s => { %>
+        <option value="<%= s.Station_ID %>" <%= s.Station_ID===ticket.Source_Station_ID? 'selected':'' %>><%= s.Name %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Destination Station
+    <select name="Destination_Station_ID" required>
+      <% stations.forEach(s => { %>
+        <option value="<%= s.Station_ID %>" <%= s.Station_ID===ticket.Destination_Station_ID? 'selected':'' %>><%= s.Name %></option>
+      <% }) %>
+    </select>
+  </label>
+  <p><button class="btn">Save</button></p>
+</form>

@@ -1,0 +1,13 @@
+<% layout('layout') -%>
+
+<h2>Edit Station</h2>
+
+<form action="/stations/<%= station.Station_ID %>" method="post" class="form">
+  <label>Name
+    <input name="Name" required value="<%= station.Name %>">
+  </label>
+  <label>Location
+    <input name="Location" value="<%= station.Location %>">
+  </label>
+  <p><button class="btn">Save</button></p>
+</form>

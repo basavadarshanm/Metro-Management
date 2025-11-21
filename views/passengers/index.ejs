@@ -1,0 +1,66 @@
+<% layout('layout') -%>
+
+<h2>Passengers</h2>
+<p><a class="btn" href="/passengers/new">New Passenger</a></p>
+
+<div class="card" style="margin-bottom:20px">
+  <h3>Search Passengers by Train</h3>
+  <form action="/passengers/search" method="post" class="form">
+    <label>Select Train
+      <select name="train_id" required>
+        <option value="">-- Select a train --</option>
+        <% trains.forEach(t => { %>
+          <option value="<%= t.Train_ID %>" <%= selectedTrain && t.Train_ID === selectedTrain.Train_ID ? 'selected' : '' %>><%= t.Train_Name %></option>
+        <% }) %>
+      </select>
+    </label>
+    <p><button class="btn">Search</button></p>
+  </form>
+  
+  <% if (trainResults) { %>
+    <h4>Passengers on <%= selectedTrain.Train_Name %></h4>
+    <% if (trainResults.length === 0) { %>
+      <p class="muted">No passengers found for this train.</p>
+    <% } else { %>
+      <table class="table">
+        <thead>
+          <tr><th>Passenger</th><th>From</th><th>To</th><th>Date</th><th>Fare</th></tr>
+        </thead>
+        <tbody>
+          <% trainResults.forEach(r => { %>
+            <tr>
+              <td><%= r.First_Name %> <%= r.Last_Name %></td>
+              <td><%= r.Source %></td>
+              <td><%= r.Destination %></td>
+              <td><%= r.Date_Time %></td>
+              <td>₹<%= r.Fare %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  <% } %>
+</div>
+
+<h3>All Passengers</h3>
+<table class="table">
+  <thead>
+    <tr><th>ID</th><th>First</th><th>Last</th><th>Age</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    <% passengers.forEach(p => { %>
+      <tr>
+        <td><%= p.Passenger_ID %></td>
+        <td><%= p.First_Name %></td>
+        <td><%= p.Last_Name %></td>
+        <td><%= p.Age %></td>
+        <td>
+          <a href="/passengers/<%= p.Passenger_ID %>/edit">Edit</a>
+          <form action="/passengers/<%= p.Passenger_ID %>/delete" method="post" class="inline">
+            <button type="submit" class="link">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>

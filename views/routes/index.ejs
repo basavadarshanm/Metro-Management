@@ -1,0 +1,26 @@
+<% layout('layout') -%>
+
+<h2>Routes</h2>
+<p><a class="btn" href="/routes/new">New Route</a></p>
+
+<table class="table">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Start</th><th>End</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    <% routes.forEach(r => { %>
+      <tr>
+        <td><%= r.Route_ID %></td>
+        <td><%= r.Route_Name %></td>
+        <td><%= r.Start_Station_ID %></td>
+        <td><%= r.End_Station_ID %></td>
+        <td>
+          <a href="/routes/<%= r.Route_ID %>/edit">Edit</a>
+          <form action="/routes/<%= r.Route_ID %>/delete" method="post" class="inline">
+            <button type="submit" class="link">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
